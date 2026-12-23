@@ -319,12 +319,17 @@ def draw():
     ellipse(872, 630, 17, 17, GOLD)
 
     # ---- paw-print trail: from the soil, straight to the cat -------------
-    paw_print(806, 962, 0.85, -1.9, SOIL_D)
-    paw_print(712, 982, 0.85, -1.65, SOIL_D)
-    paw_print(620, 966, 0.85, -1.9, SOIL_D)
-    paw_print(238, 958, 0.8, 1.85, COFFEE)
-    paw_print(332, 978, 0.8, 1.6, COFFEE)
-    paw_print(420, 962, 0.8, 1.85, COFFEE)
+    # Big prints with a pale halo so the trail reads instantly against the
+    # red rug and brown floor: coffee prints arc in from the left spill,
+    # soil prints arc in from the right, both ending at the suspect's feet.
+    for (px, py, rot, col) in ((178, 948, 1.85, COFFEE),
+                               (288, 972, 1.55, COFFEE),
+                               (386, 984, 1.85, COFFEE),
+                               (850, 948, -1.9, SOIL_D),
+                               (740, 974, -1.6, SOIL_D),
+                               (640, 986, -1.9, SOIL_D)):
+        paw_print(px, py, 1.24, rot, CREAM)
+        paw_print(px, py, 1.06, rot, col)
 
     # ---- the suspect -------------------------------------------------------
     cx = 512
@@ -418,10 +423,10 @@ def draw():
     leaf(cx - 66, hy - 138, 96, 24, -0.7)
 
     # ---- crime-scene dressing ----------------------------------------------
-    marker(664, 986, 0.9)
-    marker(376, 910, 0.85)
-    marker(316, 716, 0.8)
-    marker(902, 902, 0.85)
+    marker(664, 990, 1.1)
+    marker(376, 914, 1.05)
+    marker(316, 720, 0.95)
+    marker(902, 906, 1.05)
     # tape strung across the top corners
     tape(-30, 52, 330, 0.30)
     tape(1054, 52, 330, math.pi - 0.30)
